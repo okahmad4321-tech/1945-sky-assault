@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b100a">
+<title>1945 Sky Assault</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1080" height="1920"></canvas>
+  <div id="ui">
+
+    <!-- ================= TITLE ================= -->
+    <section class="screen title-screen active" id="screen-title">
+      <div class="top-stats">
+        <div class="stat"><i class="ico coin"></i><b id="t-coins">0</b></div>
+        <div class="stat"><i class="ico gem"></i><b id="t-gems">0</b></div>
+      </div>
+
+      <div class="logo-wrap">
+        <div class="logo-year">1945</div>
+        <div class="logo-title">SKY ASSAULT</div>
+        <div class="logo-rule"></div>
+        <div class="logo-sub">WWII ARCADE &middot; VERTICAL STRIKE</div>
+      </div>
+
+      <div class="title-bottom">
+        <div class="record" id="t-record">LOOP 1 &middot; ENDLESS BEST 0</div>
+        <button class="btn primary" data-action="campaign">CAMPAIGN</button>
+        <button class="btn" data-action="endless">ENDLESS SURVIVAL</button>
+        <div class="row2">
+          <button class="btn small" data-action="hangar">HANGAR</button>
+          <button class="btn small" data-action="settings">SETTINGS</button>
+        </div>
+        <div class="hint">MOVE: ARROWS / WASD &middot; AUTO-FIRE &middot; BOMB: B / SPACE (&infin;) &middot; SHIELD: S / SHIFT (&infin;) &middot; PAUSE: P / ESC</div>
+      </div>
+    </section>
+
+    <!-- ================= HANGAR ================= -->
+    <section class="screen" id="screen-hangar">
+      <header class="bar">
+        <button class="icon-btn" data-action="back-title">&#8592;</button>
+        <h2>HANGAR</h2>
+        <div class="bar-money">
+          <span class="mini"><i class="ico coin"></i><b id="h-coins">0</b></span>
+          <span class="mini"><i class="ico gem"></i><b id="h-gems">0</b></span>
+        </div>
+      </header>
+      <div class="scroll-body" id="hangar-body"></div>
+    </section>
+
+    <!-- ================= CAMPAIGN ================= -->
+    <section class="screen" id="screen-campaign">
+      <header class="bar">
+        <button class="icon-btn" data-action="back-title">&#8592;</button>
+        <h2>CAMPAIGN</h2>
+        <div class="bar-money"><span class="mini"><i class="ico coin"></i><b id="c-coins">0</b></span></div>
+      </header>
+      <div class="loop-strip">
+        <button class="icon-btn tiny" data-action="loop-prev">&#8249;</button>
+        <div class="loop-label" id="loop-label">LOOP 1</div>
+        <button class="icon-btn tiny" data-action="loop-next">&#8250;</button>
+        <div class="loop-note" id="loop-note">Clear all 50 stages to unlock the next loop</div>
+      </div>
+      <div class="scroll-body" id="campaign-body"></div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="screen" id="screen-settings">
+      <header class="bar">
+        <button class="icon-btn" data-action="back-title">&#8592;</button>
+        <h2>SETTINGS</h2>
+        <div class="bar-money"></div>
+      </header>
+      <div class="scroll-body settings-body" id="settings-body"></div>
+    </section>
+
+    <!-- ================= PAUSE ================= -->
+    <section class="screen overlay" id="screen-pause">
+      <div class="modal">
+        <div class="modal-kicker">MISSION PAUSED</div>
+        <h2 class="modal-title">STANDBY</h2>
+        <div class="modal-stats" id="pause-stats"></div>
+        <div class="keylist">
+          <div class="keyrow"><span>MOVE</span><b><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></b></div>
+          <div class="keyrow"><span>FIRE</span><b>AUTO</b></div>
+          <div class="keyrow"><span>BOMB</span><b><kbd>B</kbd> / <kbd>SPACE</kbd> INF</b></div>
+          <div class="keyrow"><span>SHIELD</span><b><kbd>S</kbd> / <kbd>SHIFT</kbd> INF</b></div>
+          <div class="keyrow"><span>PAUSE</span><b><kbd>P</kbd> / <kbd>ESC</kbd></b></div>
+        </div>
+        <button class="btn primary" data-action="resume">RESUME</button>
+        <button class="btn" data-action="restart">RESTART STAGE</button>
+        <button class="btn ghost" data-action="quit-mission">ABORT TO MENU</button>
+      </div>
+    </section>
+
+    <!-- ================= VICTORY ================= -->
+    <section class="screen overlay" id="screen-victory">
+      <div class="modal victory">
+        <div class="modal-kicker">MISSION COMPLETE</div>
+        <h2 class="modal-title" id="victory-title">STAGE CLEAR</h2>
+        <div class="stars" id="victory-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        <div class="modal-stats" id="victory-stats"></div>
+        <button class="btn gold" data-action="double-coins" id="btn-double">WATCH AD &middot; 2X COINS</button>
+        <button class="btn primary" data-action="next-stage" id="btn-next">NEXT STAGE</button>
+        <button class="btn" data-action="replay">REPLAY</button>
+        <button class="btn ghost" data-action="quit-mission">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- ================= GAME OVER ================= -->
+    <section class="screen overlay" id="screen-gameover">
+      <div class="modal">
+        <div class="modal-kicker danger">AIRCRAFT DOWN</div>
+        <h2 class="modal-title" id="gameover-title">MISSION FAILED</h2>
+        <div class="modal-stats" id="gameover-stats"></div>
+        <button class="btn gold" data-action="revive" id="btn-revive">REVIVE &middot; WATCH AD</button>
+        <button class="btn primary" data-action="retry">RETRY</button>
+        <button class="btn ghost" data-action="quit-mission">ABORT TO MENU</button>
+      </div>
+    </section>
+
+    <!-- ================= REWARDED AD ================= -->
+    <section class="screen overlay" id="screen-ad">
+      <div class="modal ad">
+        <div class="ad-badge">REWARDED AD</div>
+        <div class="ad-screen">
+          <div class="ad-sky"></div>
+          <div class="ad-plane">&#9992;</div>
+          <div class="ad-copy" id="ad-copy">SUPPORTING THE WAR EFFORT...</div>
+        </div>
+        <div class="ad-count" id="ad-count">3</div>
+        <div class="ad-note">Reward unlocks when the timer ends</div>
+      </div>
+    </section>
+
+    <!-- ================= TOAST ================= -->
+    <div id="toast" class="toast"></div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
